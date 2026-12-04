@@ -78,20 +78,21 @@ class Handler(BaseHTTPRequestHandler):
 
 
 class Server(ThreadingHTTPServer):
-    def __init__(self, port=0):
-        super().__init__(("127.0.0.1", port), Handler)
-        self.origin = f"http://127.0.0.1:{self.server_port}"
+    def __init__(self, port=0, host="127.0.0.1"):
+        super().__init__((host, port), Handler)
+        self.origin = f"http://{host}:{self.server_port}"
 
 
-def make_server(port=0):
-    return Server(port)
+def make_server(port=0, host="127.0.0.1"):
+    return Server(port, host)
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", type=int, default=8112)
+    parser.add_argument("--host", default="127.0.0.1", help="0.0.0.0 fuer Zugriff aus dem LAN")
     args = parser.parse_args()
-    with make_server(args.port) as server:
+    with make_server(args.port, args.host) as server:
         print(f"{server.origin}/", flush=True)
         try:
             server.serve_forever()
