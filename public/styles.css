@@ -46,9 +46,16 @@ h3{font-size:clamp(1.15rem,2vw,1.5rem);letter-spacing:-.02em}
 .btn--ghost{border-color:var(--line);color:var(--paper)}
 .btn--wide{width:100%}
 
-/* Film-Buehne */
-.film{position:relative;--film-pin-top:56px}
-.film--hero{min-height:260vh}
+/* Korn + Vignette: gibt dem Ganzen Filmkoernung statt flaechigem Schwarz */
+body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.16;
+  mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='.5'/></svg>")}
+@media (prefers-reduced-motion:reduce){body::after{display:none}}
+
+/* Uebergang von Film zu Inhalt: keine harte Kante */
+.film::after{content:"";position:absolute;inset:auto 0 0;height:22vh;pointer-events:none;
+  background:linear-gradient(to bottom,transparent,var(--ink));z-index:2}
+.film--hero{--film-pin-top:56px;min-height:260vh}
 .film--split{min-height:200vh}
 .film-stage{position:sticky;top:var(--film-pin-top);height:calc(100svh - var(--film-pin-top));
   overflow:clip;display:grid;isolation:isolate}
@@ -93,8 +100,10 @@ h3{font-size:clamp(1.15rem,2vw,1.5rem);letter-spacing:-.02em}
 }
 
 /* Laufband */
-.marquee{overflow:hidden;border-block:1px solid var(--line);background:var(--ink-2);padding:.9rem 0}
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:var(--ink-2);padding:.9rem 0;
+  box-shadow:0 -34px 70px rgba(8,9,11,.8)}
 .marquee-track{display:flex;gap:2.2rem;width:max-content;animation:slide 26s linear infinite;
+  translate:var(--strip-shift,0) 0;
   font-weight:800;text-transform:uppercase;letter-spacing:-.02em;font-size:clamp(1rem,2vw,1.5rem)}
 .marquee-track span{color:var(--muted)}
 .marquee-track span:nth-child(4n+1){color:var(--paper)}
@@ -146,6 +155,7 @@ h3{font-size:clamp(1.15rem,2vw,1.5rem);letter-spacing:-.02em}
 /* Reduced Motion: Standbild, kein Sticky, Titel sichtbar */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  .marquee-track{translate:none}
   .film{min-height:auto}
   .film-stage{position:relative;height:auto;aspect-ratio:16/9;max-height:78svh}
   .film-overlay--intro{opacity:1;transform:none}

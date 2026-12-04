@@ -127,6 +127,20 @@
     });
   }
 
+  // Laufband schiebt sich mit dem Scroll (kein Loop-Gefuehl, sondern Wegstrecke)
+  const strip = document.querySelector('.marquee-track');
+  if (strip && !motion.matches) {
+    let stripFrame = 0;
+    const shift = () => {
+      stripFrame = 0;
+      const box = strip.parentElement.getBoundingClientRect();
+      const k = clamp01((innerHeight - box.top) / (innerHeight + box.height));
+      strip.style.setProperty('--strip-shift', `${(k - .5) * 120}px`);
+    };
+    addEventListener('scroll', () => { if (!stripFrame) stripFrame = requestAnimationFrame(shift); }, { passive: true });
+    shift();
+  }
+
   const year = document.querySelector('[data-year]');
   if (year) year.textContent = String(new Date().getFullYear());
 })();
