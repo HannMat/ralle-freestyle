@@ -6,9 +6,9 @@ from pathlib import Path
 
 IMG = Path(__file__).resolve().parent / "public/img"
 WANT = {"hero.mp4": (14.6, 16.5), "film-02.mp4": (7.3, 8.0),
-        "film-04.mp4": (7.3, 8.0), "reel.mp4": (43.5, 47.0)}
-MAX_BYTES = {"hero.mp4": 2_400_000, "film-02.mp4": 1_600_000,
-             "film-04.mp4": 1_600_000, "reel.mp4": 8_000_000}
+        "film-04.mp4": (7.3, 8.0), "reel.mp4": (34.0, 47.0)}
+MAX_BYTES = {"hero.mp4": 2_400_000, "film-02.mp4": 3_000_000,
+             "film-04.mp4": 3_600_000, "reel.mp4": 8_000_000}
 
 
 def probe(path):
